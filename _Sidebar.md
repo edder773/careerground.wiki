@@ -1,0 +1,20 @@
+# CareerGround Wiki
+
+[[Home]]
+
+## 성능 및 데이터 조회
+
+- [[채용공고 D1 왕복과 초기 워터폴 제거|2026-08-15-jobs-d1-roundtrip-and-loading-waterfall]]
+- [[전체 조회 fast batch와 채용 catalog 전환|2026-08-15-read-path-fast-catalog]]
+- [[D1 조회 병목 제거와 학습 페이지 잔여 지연 분석|2026-08-16-d1-read-performance-and-learning-latency]]
+- [[학습 페이지 D1 왕복 통합과 선행 로딩 적용|2026-08-16-learning-read-latency-remediation]]
+
+## UI 개선
+
+- [[작업대·학습·설정 UI 위계와 컨트롤 정리|2026-08-15-ui-hierarchy-and-control-polish]]
+- [[액션 버튼 일관성·추천 제목 잘림·복습 일정 제거|2026-08-15-action-consistency-and-review-removal]]
+
+## 검증 자료
+
+- [Evidence manifests](https://github.com/edder773/careerground/tree/main/docs/evidence)
+- [운영 저장소](https://github.com/edder773/careerground)
