@@ -97,6 +97,8 @@ PARTITION 1 A3에서 해당 1건을 `NON_TARGET_CONTENT_MANAGEMENT_AND_GAME_CONT
 
 ### 운영 재실행
 
+- 보정본 첫 제출은 blob 시도를 구분하려고 파일명에 `-a3`를 붙였지만, handoff 파서가 `careerground-partition-1-2026-08-28.json`이라는 canonical 파일명을 요구해 `HANDOFF_FILE_NAME_INVALID`로 게시 전에 중단됐다.
+- Issue 포인터의 파일명만 canonical 값으로 고친 뒤 `reopened` 이벤트로 재실행했다. blob SHA와 내용은 바꾸지 않았으며 실패 실행은 데이터 검증·D1 게시 단계에 진입하지 않았다.
 - 병합 커밋: `a10c65f8759d27fa67350d939850c9a27b32066a`
 - 성공 workflow: `33179516491`
 - 결과: `PUBLISHED`
