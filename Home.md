@@ -9,6 +9,10 @@ CareerGround 운영 중 발생한 성능, 데이터 조회, UI 및 배포 문제
 - [[D1 조회 병목 제거와 학습 페이지 잔여 지연 분석|2026-08-16-d1-read-performance-and-learning-latency]]
 - [[학습 페이지 D1 왕복 통합과 선행 로딩 적용|2026-08-16-learning-read-latency-remediation]]
 
+## 자동 수집 및 운영
+
+- [[V5 수집 결과 계약 불일치와 운영 발행 복구|2026-08-28-v5-collector-contract-and-publication-recovery]]
+
 ## UI 개선
 
 - [[작업대·학습·설정 UI 위계와 컨트롤 정리|2026-08-15-ui-hierarchy-and-control-polish]]
