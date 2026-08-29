@@ -87,16 +87,29 @@ LIMIT 1
 ## 운영 적용 및 검증
 
 - GitHub 병합 커밋: `d735a518ead48e691875c98c9187d40bad1a52ac`
-- Sites 운영 버전: 92
+- Sites 운영 버전: 93
 - 운영 URL: `https://careerground-workspace.edder773.chatgpt.site`
 - 배포 후 source/deployed schema: 모두 `0037_careerground_jobs_v5_workflow`
 - 운영 SLO smoke: 26/26 통과
-- readiness cold start: 223.2ms, warm p95: 735.4ms
+- 최신 배포 후 readiness cold start: 1895.6ms, warm p95: 737.6ms
 - 배포 직후 Worker 런타임 오류: 0건
 
 운영 D1의 직전 일일 알림은 `2026-08-28T03:14:15.557Z`에 완료됐고, 최신 V5 채용 import는 그 이후인 `2026-08-28T14:19:08.366Z`에 COMMITTED 됐다. 따라서 새 조건에서는 다음 영업일 첫 실행의 readiness를 충족한다.
 
-검증 중 Slack claim 또는 webhook 전송은 실행하지 않았다. 실제 전송은 기존 영업일 스케줄과 delivery idempotency가 담당한다.
+## 운영 무발송 dry-run
+
+자동화 테스트뿐 아니라 운영 secret·운영 D1·배포 API를 직접 검증하면서도 Slack을 보내지 않도록 PR #89에서 `dry_run` 모드를 추가했다.
+
+- `force=true`, `dry_run=true`로 수동 workflow 실행
+- 직전 성공 발송 이후 `jobs`/`jobs-v5` COMMITTED import readiness 확인
+- 운영 D1에서 실제 digest payload 조회
+- Slack 메시지 포맷과 블록 제한 검증
+- `slack_digest_deliveries` claim 생성 생략
+- Slack webhook 호출 생략
+
+운영 workflow 실행 `33225782499`는 6초 만에 성공했다. 실제 결과는 메시지 1개, 코딩 문제 4개, 채용공고 18개, Slack 블록 12개였다. 실행 전후 발송 원장은 3행으로 동일했고 기존 세 delivery의 상태·시도 횟수·claim/완료 시각도 모두 바뀌지 않았다. Worker 5xx와 실행 예외는 0건이었다.
+
+이로써 Slack 외부 수신 자체를 제외한 인증, readiness, 운영 D1 조회, payload 생성, 메시지 포맷까지 실제 운영 경로로 검증할 수 있다. 실제 webhook 전송과 Slack 채널 수신은 기존 영업일 스케줄과 delivery idempotency가 담당한다.
 
 ## 재발 방지 원칙
 
@@ -109,5 +122,7 @@ LIMIT 1
 ## 관련 링크
 
 - [수정 PR #88](https://github.com/edder773/careerground/pull/88)
+- [운영 dry-run PR #89](https://github.com/edder773/careerground/pull/89)
+- [성공한 운영 dry-run workflow](https://github.com/edder773/careerground/actions/runs/33225782499)
 - [운영 저장소의 Slack 실행 문서](https://github.com/edder773/careerground/blob/main/docs/operations/slack-daily-digest.md)
 - [운영 모니터링 문서](https://github.com/edder773/careerground/blob/main/docs/operations/monitoring.md)
