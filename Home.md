@@ -12,6 +12,7 @@ CareerGround 운영 중 발생한 성능, 데이터 조회, UI 및 배포 문제
 ## 자동 수집 및 운영
 
 - [[V5 수집 결과 계약 불일치와 운영 발행 복구|2026-08-28-v5-collector-contract-and-publication-recovery]]
+- [[Slack 일일 알림 준비 조건과 전날 야간 수집 불일치|2026-08-29-slack-digest-readiness-window]]
 
 ## UI 개선
 
