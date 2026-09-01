@@ -86,7 +86,7 @@ canonical key가 기존 DB에 있으면 같은 출처의 같은 공고로 간주
 
 | 항목              | 결과                                |
 | ----------------- | ----------------------------------- |
-| 운영 배포         | CareerGround Sites v102 성공        |
+| 운영 배포         | CareerGround Sites v103 성공        |
 | runId             | `CG-2026-09-01-A1-discovery`        |
 | workflow 상태     | `PUBLISHED`                         |
 | 신규 삽입         | 12건                                |
