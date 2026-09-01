@@ -11,6 +11,7 @@
 
 ## 자동 수집 및 운영
 
+- [[companySize enum drift와 출처 식별자 중복 재발 방지|2026-09-01-company-size-enum-drift-and-source-identity]]
 - [[V5 수집 결과 계약 불일치와 운영 발행 복구|2026-08-28-v5-collector-contract-and-publication-recovery]]
 - [[Slack 일일 알림 준비 조건과 전날 야간 수집 불일치|2026-08-29-slack-digest-readiness-window]]
 
